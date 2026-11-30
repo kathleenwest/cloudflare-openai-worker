@@ -51,9 +51,15 @@ npm install
    npx wrangler secret put OPENAI_API_KEY
    ```
 
-2. **Configure your Cloudflare OpenAI Gateway:**
+2. **Configure your Cloudflare OpenAI Gateway URL:**
 
-   - Replace `your_gateway_url_here` in [`src/index.js`](src/index.js) with your actual Cloudflare OpenAI Gateway URL.
+   - In your Cloudflare dashboard, add a Worker environment variable named `OPENAI_API_GATEWAY_URL` with your Cloudflare OpenAI Gateway URL.
+   - For local development, add the same variable to a `.dev.vars` file in the project root:
+
+     ```ini
+     OPENAI_API_GATEWAY_URL=https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/openai
+     ```
+
    - Replace `your_account_id` in [`wrangler.toml`](wrangler.toml) with your Cloudflare account ID.
    - Update the `routes` pattern in [`wrangler.toml`](wrangler.toml) as needed.
 
@@ -129,7 +135,7 @@ curl -X POST https://<your-worker-url>/image \
 ## Gateway Configuration
 
 - The worker uses a Cloudflare OpenAI Gateway for API calls.
-- Update the `baseURL` in [`src/index.js`](src/index.js) to your gateway URL.
+- Configure `OPENAI_API_GATEWAY_URL` in the Worker environment; both `/madlib` and `/image` read this variable as their OpenAI client `baseURL`.
 - See [Cloudflare OpenAI Gateway docs](https://developers.cloudflare.com/openai/gateway/) for setup instructions.
 
 ---
