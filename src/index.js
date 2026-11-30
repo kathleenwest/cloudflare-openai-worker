@@ -103,6 +103,9 @@ router.post('/image', async (request, env, ctx) => {
   // Retrieve the OpenAI API key from environment variables
   const apiKey = env.OPENAI_API_KEY;
 
+    // Retrieve the OpenAI API gateway URL from environment variables
+  const apiGatewayUrl = env.OPENAI_API_GATEWAY_URL; 
+
   // Check if the API key is provided in the environment variables
   // If not, return a 500 error with a message
   if (!apiKey) {
