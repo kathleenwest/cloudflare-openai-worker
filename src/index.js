@@ -93,11 +93,11 @@ router.post('/madlib', async (request, env, ctx) => {
   }
 });
 
-// Handle image generation using OpenAI's DALL-E model
+// Handle image generation using OpenAI's GPT Image model
 // POST /image
 // Expects a text prompt in the request body to generate an image
 // Returns the generated image in base64 format
-// Uses OpenAI's DALL-E model to create images based on the provided prompt
+// Uses OpenAI's GPT Image model to create images based on the provided prompt
 router.post('/image', async (request, env, ctx) => {
 
   // Retrieve the OpenAI API key from environment variables
@@ -132,23 +132,39 @@ router.post('/image', async (request, env, ctx) => {
   }
 
   // Create a prompt for the OpenAI image generation
-  // Use the provided prompt to generate an image using DALL-E
+  // Use the provided prompt to generate an image
   // The prompt should describe the image to be generated
   try {
     // Call OpenAI's image generation API to create the image
     // Use the openai.images.generate method to generate an image
     const response = await openai.images.generate({
-        model: 'dall-e-2', // default dall-e-2
+        model: env.OPENAI_IMAGE_MODEL,
         prompt: prompt, //required
         n: 1, //default 1 
-        size: '256x256', //default 1024x1024
-        // style: 'natural', //default vivid (other option: natural)
-        response_format: 'b64_json' //default url
+        size: '1024x1024'
     })
 
-    // Extract the base64-encoded image from the response
-    // Access the first image in the response data
-    const image = response.data[0].b64_json;
+    const imageData = response.data[0];
+    let image = imageData?.b64_json;
+
+    if (!image && imageData?.url) {
+      const imageResponse = await fetch(imageData.url);
+      if (!imageResponse.ok) {
+        throw new Error(`Failed to fetch generated image: ${imageResponse.status}`);
+      }
+
+      const bytes = new Uint8Array(await imageResponse.arrayBuffer());
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+      }
+      image = btoa(binary);
+    }
+
+    if (!image) {
+      throw new Error('OpenAI response did not include image data.');
+    }
 
     // Return the generated image or a default message if no image was generated
     // Use a 200 status code if an image was generated, otherwise 500

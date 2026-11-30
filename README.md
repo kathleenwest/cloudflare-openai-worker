@@ -30,7 +30,7 @@ Built with [itty-router](https://github.com/kwhitley/itty-router) and the [OpenA
 ## Features
 
 - **/madlib**: Generate a humorous Madlib story using the configured OpenAI chat model (currently GPT-4o-mini).
-- **/image**: Generate an image using OpenAI DALL-E.
+- **/image**: Generate an image using OpenAI GPT-Image 2.5 Flare.
 - CORS enabled for easy integration with web clients.
 
 ---
@@ -59,9 +59,10 @@ npm install
 
    Enter your Gateway URL when prompted. It is not an API credential, but storing it as a secret keeps the project-specific value out of the repository.
 
-3. **Configure the chat model:**
+3. **Configure the OpenAI models:**
 
    - Set `OPENAI_CHAT_MODEL` under `vars` in [`wrangler.jsonc`](wrangler.jsonc) to the chat model ID you want to use (currently `gpt-4o-mini`).
+   - Set `OPENAI_IMAGE_MODEL` under `vars` in [`wrangler.jsonc`](wrangler.jsonc) to the image model ID you want to use (currently `gpt-image-2.5-flare`).
    - For local development, add the API key and Gateway URL to a `.dev.vars` file in the project root. This file is ignored by Git.
 
      ```ini
