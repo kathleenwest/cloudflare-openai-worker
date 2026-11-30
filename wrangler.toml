@@ -12,3 +12,4 @@ routes = [
 
 [vars]
 OPENAI_API_GATEWAY_URL = "https://gateway.ai.cloudflare.com/v1/bbc7ddb0fb4325b1fc5fc48e8afba62d/openai-gateway/openai"
+OPENAI_CHAT_MODEL = "gpt-4o-mini"

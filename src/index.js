@@ -66,7 +66,7 @@ router.post('/madlib', async (request, env, ctx) => {
     // Make the API call to OpenAI
     // Specify the model, messages, temperature, and max tokens
     const response = await openai.chat.completions.create({
-      model: 'gpt-4.1-nano',
+      model: env.OPENAI_CHAT_MODEL,
       messages: [{ role: 'system', content: prompt }],
       temperature: 1,
       max_tokens: 100

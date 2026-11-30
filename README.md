@@ -29,7 +29,7 @@ Built with [itty-router](https://github.com/kwhitley/itty-router) and the [OpenA
 
 ## Features
 
-- **/madlib**: Generate a humorous Madlib story using OpenAI GPT-4.1-nano.
+- **/madlib**: Generate a humorous Madlib story using the configured OpenAI chat model (currently GPT-4o-mini).
 - **/image**: Generate an image using OpenAI DALL-E.
 - CORS enabled for easy integration with web clients.
 
@@ -54,10 +54,12 @@ npm install
 2. **Configure your Cloudflare OpenAI Gateway URL:**
 
    - In your Cloudflare dashboard, add a Worker environment variable named `OPENAI_API_GATEWAY_URL` with your Cloudflare OpenAI Gateway URL.
-   - For local development, add the same variable to a `.dev.vars` file in the project root:
+   - In your Cloudflare dashboard, set `OPENAI_CHAT_MODEL` to the chat model ID you want to use (currently `gpt-4o-mini`).
+   - For local development, add both variables to a `.dev.vars` file in the project root:
 
      ```ini
      OPENAI_API_GATEWAY_URL=https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/openai
+     OPENAI_CHAT_MODEL=gpt-4o-mini
      ```
 
    - Replace `your_account_id` in [`wrangler.toml`](wrangler.toml) with your Cloudflare account ID.
@@ -136,6 +138,7 @@ curl -X POST https://<your-worker-url>/image \
 
 - The worker uses a Cloudflare OpenAI Gateway for API calls.
 - Configure `OPENAI_API_GATEWAY_URL` in the Worker environment; both `/madlib` and `/image` read this variable as their OpenAI client `baseURL`.
+- Configure `OPENAI_CHAT_MODEL` to select the model used by `/madlib`.
 - See [Cloudflare OpenAI Gateway docs](https://developers.cloudflare.com/openai/gateway/) for setup instructions.
 
 ---
