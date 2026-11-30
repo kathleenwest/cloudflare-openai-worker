@@ -29,6 +29,9 @@ router.post('/madlib', async (request, env, ctx) => {
   // Use env.OPENAI_API_KEY to access the API key
   const apiKey = env.OPENAI_API_KEY;
 
+  // Retrieve the OpenAI API gateway URL from environment variables
+  const apiGatewayUrl = env.OPENAI_API_GATEWAY_URL; 
+
   // Check if the API key is provided in the environment variables
   // If not, return a 500 error with a message
   if (!apiKey) {
@@ -41,7 +44,7 @@ router.post('/madlib', async (request, env, ctx) => {
   // This allows the worker to communicate with OpenAI's API
   const openai = new OpenAI({
     apiKey: apiKey,
-    baseURL: "your_gateway_url_here" // Replace with your actual gateway URL
+    baseURL: apiGatewayUrl
   });
 
   // Parse the request body as JSON
@@ -112,7 +115,7 @@ router.post('/image', async (request, env, ctx) => {
   // This allows the worker to communicate with OpenAI's API
   const openai = new OpenAI({
     apiKey: apiKey,
-    baseURL: "your_gateway_url_here" // Replace with your actual gateway URL
+    baseURL: apiGatewayUrl
   });
 
   // Parse the request body as JSON
