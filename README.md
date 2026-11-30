@@ -51,19 +51,25 @@ npm install
    npx wrangler secret put OPENAI_API_KEY
    ```
 
-2. **Configure your Cloudflare OpenAI Gateway URL:**
+2. **Set your Cloudflare OpenAI Gateway URL as a Worker secret:**
 
-   - In your Cloudflare dashboard, add a Worker environment variable named `OPENAI_API_GATEWAY_URL` with your Cloudflare OpenAI Gateway URL.
-   - In your Cloudflare dashboard, set `OPENAI_CHAT_MODEL` to the chat model ID you want to use (currently `gpt-4o-mini`).
-   - For local development, add both variables to a `.dev.vars` file in the project root:
+   ```sh
+   npx wrangler secret put OPENAI_API_GATEWAY_URL
+   ```
+
+   Enter your Gateway URL when prompted. It is not an API credential, but storing it as a secret keeps the project-specific value out of the repository.
+
+3. **Configure the chat model:**
+
+   - Set `OPENAI_CHAT_MODEL` under `vars` in [`wrangler.jsonc`](wrangler.jsonc) to the chat model ID you want to use (currently `gpt-4o-mini`).
+   - For local development, add the API key and Gateway URL to a `.dev.vars` file in the project root. This file is ignored by Git.
 
      ```ini
+     OPENAI_API_KEY=your_openai_api_key
      OPENAI_API_GATEWAY_URL=https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/openai
-     OPENAI_CHAT_MODEL=gpt-4o-mini
      ```
 
-   - Replace `your_account_id` in [`wrangler.toml`](wrangler.toml) with your Cloudflare account ID.
-   - Update the `routes` pattern in [`wrangler.toml`](wrangler.toml) as needed.
+   - `npm run deploy` uses [`wrangler.jsonc`](wrangler.jsonc). The legacy [`wrangler.toml`](wrangler.toml) is not used by that script.
 
 ---
 

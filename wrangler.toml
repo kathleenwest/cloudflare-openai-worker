@@ -1,6 +1,8 @@
 name = "openai-worker"
 type = "javascript"
 main = "src/index.js"
+# Legacy config; npm run deploy uses wrangler.jsonc.
+# Set OPENAI_API_GATEWAY_URL as a Worker secret; do not commit its value here.
 account_id = "your_account_id"   # 🔐 Replace with your real Cloudflare account ID
 workers_dev = true
 
@@ -11,5 +13,4 @@ routes = [
 ]
 
 [vars]
-OPENAI_API_GATEWAY_URL = "https://gateway.ai.cloudflare.com/v1/bbc7ddb0fb4325b1fc5fc48e8afba62d/openai-gateway/openai"
 OPENAI_CHAT_MODEL = "gpt-4o-mini"
