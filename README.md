@@ -70,7 +70,7 @@ npm install
      OPENAI_API_GATEWAY_URL=https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/openai
      ```
 
-   - `npm run deploy` uses [`wrangler.jsonc`](wrangler.jsonc). The legacy [`wrangler.toml`](wrangler.toml) is not used by that script.
+   - `npm run deploy` uses [`wrangler.jsonc`](wrangler.jsonc).
 
 ---
 
@@ -153,7 +153,6 @@ curl -X POST https://<your-worker-url>/image \
 ## Project Structure
 
 - [`src/index.js`](src/index.js): Worker source code and endpoint logic.
-- [`wrangler.toml`](wrangler.toml): Cloudflare Worker configuration.
 - [`wrangler.jsonc`](wrangler.jsonc): Additional Wrangler config.
 - [`package.json`](package.json): Project dependencies and scripts.
 
